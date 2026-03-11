@@ -6,14 +6,36 @@ const path = require('path');
 const os = require('os');
 
 const GRANOLA_DIR = path.join(os.homedir(), 'Library', 'Application Support', 'Granola');
-const CACHE_PATH = path.join(GRANOLA_DIR, 'cache-v6.json');
 const SUPA_PATH = path.join(GRANOLA_DIR, 'supabase.json');
 const API_BASE = 'https://api.granola.ai/v1';
 
 // ── Data Loading ─────────────────────────────────────────────────────────────
 
+function findCachePath() {
+  // Auto-detect cache file — Granola changes versions (v4, v6, etc.)
+  try {
+    const files = fs.readdirSync(GRANOLA_DIR)
+      .filter(f => /^cache-v\d+\.json$/.test(f))
+      .sort((a, b) => {
+        const vA = parseInt(a.match(/v(\d+)/)[1], 10);
+        const vB = parseInt(b.match(/v(\d+)/)[1], 10);
+        return vB - vA; // highest version first
+      });
+    if (files.length) return path.join(GRANOLA_DIR, files[0]);
+  } catch {}
+  // Fallback: try common versions
+  for (const v of [6, 5, 4, 3]) {
+    const p = path.join(GRANOLA_DIR, `cache-v${v}.json`);
+    if (fs.existsSync(p)) return p;
+  }
+  console.error('Error: No Granola cache file found. Is the Granola app installed?');
+  console.error(`Looked in: ${GRANOLA_DIR}`);
+  process.exit(1);
+}
+
 function loadDocs() {
-  const raw = JSON.parse(fs.readFileSync(CACHE_PATH, 'utf8'));
+  const cachePath = findCachePath();
+  const raw = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
   const inner = typeof raw.cache === 'string' ? JSON.parse(raw.cache) : raw.cache;
   return inner.state.documents;
 }

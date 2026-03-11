@@ -18,10 +18,17 @@ curl -sL -o ~/.agents/granola-skill/bin/granola.js \
 curl -sL -o ~/.claude/skills/granola/SKILL.md \
   https://raw.githubusercontent.com/cathrynlavery/granola-skill/main/SKILL.md
 
+# Test it works
+if node ~/.agents/granola-skill/bin/granola.js list --days 1 > /dev/null 2>&1; then
+  echo "Verified: Granola cache found and readable."
+else
+  echo "Note: Could not read Granola cache. Make sure the Granola desktop app is installed and you've had at least one meeting."
+fi
+
 echo ""
-echo "Installed! You can now ask Claude Code:"
+echo "Installed! Open Claude Code and try:"
 echo '  "What did we discuss yesterday?"'
 echo '  "Give me my action items from this week"'
 echo '  "Compile a project list from my last 2 weeks of meetings"'
 echo ""
-echo "Requires: Granola desktop app installed and logged in on macOS"
+echo "Requirements: macOS, Granola desktop app installed and logged in, Node.js 18+"

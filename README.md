@@ -1,6 +1,6 @@
 # Granola Meeting Notes — Claude Code Skill
 
-Turn your [Granola](https://granola.ai) meeting recordings into actionable project lists, action items, and meeting prep — all from your terminal via [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
+Turn your [Granola](https://www.granola.ai?via=cathryn-lavery) meeting recordings into actionable project lists, action items, and meeting prep — all from your terminal via [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
 
 ## What it does
 
@@ -39,7 +39,7 @@ No API keys needed — the skill uses your existing Granola desktop app's auth t
 ## Requirements
 
 - macOS
-- [Granola](https://granola.ai) desktop app installed and logged in
+- [Granola](https://www.granola.ai?via=cathryn-lavery) desktop app installed and logged in
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI
 - Node.js 18+
 
